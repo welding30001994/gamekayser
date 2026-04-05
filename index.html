@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>DonQuinkon 3000 - A B C Blaster | Flechas + Disparos</title>
+    <title>DonQuinkon Táctil - Un solo disparo legendario</title>
     <style>
         * {
             margin: 0;
@@ -22,16 +22,16 @@
             font-family: 'Orbitron', 'Courier New', monospace;
             overflow-x: hidden;
             touch-action: manipulation;
-            padding: 16px;
+            padding: 12px;
         }
 
         .game-wrapper {
             width: 100%;
-            max-width: 1300px;
+            max-width: 1200px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .game-container {
@@ -39,7 +39,7 @@
             border-radius: 36px;
             box-shadow: 0 0 50px rgba(0, 255, 255, 0.4), 0 20px 35px rgba(0,0,0,0.6);
             background: #000000aa;
-            padding: 10px;
+            padding: 8px;
             backdrop-filter: blur(2px);
             width: fit-content;
             margin: 0 auto;
@@ -54,6 +54,7 @@
             width: 100%;
             height: auto;
             background: black;
+            touch-action: none;
         }
 
         .info-panel {
@@ -61,10 +62,10 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 10px;
+            gap: 12px;
+            margin-top: 8px;
             margin-bottom: 8px;
-            padding: 10px 24px;
+            padding: 8px 20px;
             background: rgba(0, 10, 25, 0.85);
             backdrop-filter: blur(12px);
             border-radius: 60px;
@@ -76,23 +77,23 @@
         }
 
         .score-box, .health-box {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             letter-spacing: 2px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .score-box span:first-child, .health-box span:first-child {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             background: #0ff22a33;
             padding: 4px 12px;
             border-radius: 30px;
         }
 
         .health-bar-bg {
-            width: 140px;
+            width: 130px;
             height: 14px;
             background: #330000;
             border-radius: 20px;
@@ -108,93 +109,148 @@
             transition: width 0.1s linear;
         }
 
-        /* Panel de control estilo arcade */
-        .controls-panel {
+        /* Controles táctiles estilo arcade */
+        .touch-controls {
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
             gap: 20px;
-            margin-top: 12px;
-            background: rgba(0,0,0,0.6);
-            padding: 12px 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .dpad {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px 18px;
             border-radius: 80px;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(12px);
             border: 1px solid cyan;
         }
 
-        .movement-buttons {
-            display: flex;
-            gap: 12px;
-            background: #00113355;
-            padding: 5px 15px;
-            border-radius: 60px;
-        }
-
-        .shot-buttons {
+        .dpad-row {
             display: flex;
             gap: 18px;
-            background: #33006655;
-            padding: 5px 20px;
-            border-radius: 60px;
+            justify-content: center;
         }
 
-        button {
+        .dpad-btn {
             background: #111a2e;
             border: 2px solid #0ff;
             color: #0ff;
             font-family: 'Orbitron', monospace;
             font-weight: bold;
-            font-size: 1.1rem;
-            padding: 8px 18px;
+            font-size: 2rem;
+            width: 75px;
+            height: 75px;
             border-radius: 60px;
             cursor: pointer;
-            transition: 0.1s linear;
+            transition: 0.05s linear;
             backdrop-filter: blur(4px);
-            box-shadow: 0 0 6px cyan;
-            min-width: 70px;
+            box-shadow: 0 0 12px cyan;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
         }
 
-        button:active {
-            transform: scale(0.94);
+        .dpad-btn:active {
+            transform: scale(0.92);
             background: cyan;
             color: black;
-            box-shadow: 0 0 20px cyan;
+            box-shadow: 0 0 25px cyan;
         }
 
-        .shot-btn {
-            border-color: #ff44ff;
-            color: #ffccff;
-            box-shadow: 0 0 10px magenta;
+        .fire-button {
+            background: radial-gradient(circle at 30% 20%, #ff3366, #990033);
+            border: 3px solid #ffcc44;
+            color: #ffffaa;
+            font-size: 2rem;
+            font-weight: bold;
+            width: 130px;
+            height: 130px;
+            border-radius: 100px;
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.05s linear;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 8px yellow;
+        }
+
+        .fire-button span:first-child {
+            font-size: 2.8rem;
+        }
+        .fire-button span:last-child {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .fire-button:active {
+            transform: scale(0.94);
+            background: radial-gradient(circle at 30% 20%, #ff6699, #cc0044);
+            box-shadow: 0 0 50px #ff44aa;
+        }
+
+        .reset-btn {
+            background: #222c44;
+            border: 2px solid #ffaa33;
+            color: #ffaa66;
+            font-size: 1rem;
+            padding: 12px 24px;
+            border-radius: 60px;
             font-weight: bold;
         }
 
-        .shot-a { background: #440066; border-color: #ff6666; }
-        .shot-b { background: #006644; border-color: #66ff66; }
-        .shot-c { background: #004466; border-color: #6666ff; }
-
-        @media (max-width: 780px) {
-            button { padding: 5px 12px; font-size: 0.9rem; min-width: 55px; }
+        @media (max-width: 680px) {
+            .dpad-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+            .fire-button {
+                width: 90px;
+                height: 90px;
+            }
+            .fire-button span:first-child {
+                font-size: 2rem;
+            }
+            .fire-button span:last-child {
+                font-size: 0.7rem;
+            }
+            .info-panel { padding: 6px 12px; }
             .score-box, .health-box { font-size: 1rem; }
-            .health-bar-bg { width: 100px; }
-            .controls-panel { gap: 10px; padding: 8px 12px; }
-            .movement-buttons { gap: 6px; }
-            .shot-buttons { gap: 10px; }
         }
 
-        @media (max-width: 550px) {
-            button { padding: 4px 8px; font-size: 0.75rem; min-width: 45px; }
-            .info-panel { padding: 6px 12px; }
+        @media (max-width: 480px) {
+            .dpad-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 1.3rem;
+            }
+            .fire-button {
+                width: 75px;
+                height: 75px;
+            }
+            .reset-btn { padding: 8px 16px; font-size: 0.8rem; }
         }
 
         .title {
             position: absolute;
             top: -34px;
             left: 16px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #ffcc44;
             text-shadow: 0 0 6px orange;
             background: #000000aa;
-            padding: 2px 12px;
+            padding: 2px 10px;
             border-radius: 30px;
             white-space: nowrap;
         }
@@ -203,8 +259,8 @@
             font-size: 0.7rem;
             color: #88aaff;
             background: #00000099;
-            padding: 4px 12px;
-            border-radius: 30px;
+            padding: 5px 14px;
+            border-radius: 40px;
             text-align: center;
         }
     </style>
@@ -212,7 +268,7 @@
 <body>
 <div class="game-wrapper">
     <div class="game-container">
-        <div class="title">⚡ DONQUINKON 2142: TRIPLE ATAQUE (A B C) ⚡</div>
+        <div class="title">⚡ DONQUINKON TÁCTIL ⚡ | UN DISPARO ÉPICO</div>
         <canvas id="gameCanvas" width="1100" height="600" style="width:100%; height:auto; max-width:1100px; aspect-ratio:1100/600"></canvas>
         <div class="info-panel">
             <div class="score-box"><span>🌀 INSIGNIAS</span> <span id="scoreValue">0</span></div>
@@ -223,22 +279,25 @@
         </div>
     </div>
     
-    <div class="controls-panel">
-        <div class="movement-buttons">
-            <button id="btnUp">▲ ARRIBA</button>
-            <button id="btnLeft">◀ IZQ</button>
-            <button id="btnDown">▼ ABAJO</button>
-            <button id="btnRight">DER ▶</button>
+    <div class="touch-controls">
+        <div class="dpad">
+            <div class="dpad-row">
+                <button class="dpad-btn" id="btnUp">▲</button>
+            </div>
+            <div class="dpad-row">
+                <button class="dpad-btn" id="btnLeft">◀</button>
+                <button class="dpad-btn" id="btnDown">▼</button>
+                <button class="dpad-btn" id="btnRight">▶</button>
+            </div>
         </div>
-        <div class="shot-buttons">
-            <button id="shotA" class="shot-btn shot-a">🔫 A ← IZQ</button>
-            <button id="shotB" class="shot-btn shot-b">✨ B ↑ ARRIBA</button>
-            <button id="shotC" class="shot-btn shot-c">🔥 C → DER</button>
-        </div>
-        <button id="resetBtn">🔄 CRUSADA NUEVA</button>
+        <button class="fire-button" id="fireBtn">
+            <span>⚡</span>
+            <span>¡DISPARO!</span>
+        </button>
+        <button class="reset-btn" id="resetBtn">🔄 NUEVA CRUSADA</button>
     </div>
     <div class="legend">
-        🎮 FLECHAS mover | TECLAS: A (disparo izquierda) | B (disparo arriba) | C (disparo derecha) | R reiniciar
+        🎮 FLECHAS táctiles para mover | BOTÓN ROJO = ATAQUE LÁSER TRIPLE (izq/der/arriba automático)
     </div>
 </div>
 
@@ -251,7 +310,7 @@
         canvas.width = W;
         canvas.height = H;
         
-        // ---------- JUGADOR ----------
+        // ---------- JUGADOR CABALLERO CÓSMICO ----------
         let player = {
             x: W/2 - 45,
             y: H - 110,
@@ -260,33 +319,27 @@
             health: 100,
             maxHealth: 100,
             invincibleTimer: 0,
-            // Cooldowns para cada dirección de disparo (LEFT, UP, RIGHT)
-            cooldownLeft: 0,
-            cooldownUp: 0,
-            cooldownRight: 0,
-            // Animaciones visuales
-            animLeft: false,
-            animUp: false,
-            animRight: false,
+            // Un solo cooldown para el disparo táctil (ataque triple)
+            attackCooldown: 0,
+            attackAnim: false,
             animTimer: 0,
             score: 0
         };
         
-        // Proyectiles: cada uno lleva dirección 'left', 'up', 'right'
+        // Proyectiles: tendremos tres tipos (izquierda, derecha, arriba) en cada disparo
         let projectiles = [];
         
-        // Enemigos (molinos futuristas)
+        // Enemigos (molinos voladores futuristas)
         let enemies = [];
         let enemySpawnTimer = 0;
-        const BASE_SPAWN = 38;
+        const BASE_SPAWN = 36;
         let currentSpawn = BASE_SPAWN;
         
-        // Movimiento con flags (ahora incluye arriba/abajo)
+        // Movimiento con flags táctiles
         let moveUp = false, moveDown = false, moveLeft = false, moveRight = false;
-        const SPEED = 6.8;
-        // Límites de movimiento (respetando bordes)
+        const SPEED = 7.2;
         const minX = 15, maxX = W - player.width - 15;
-        const minY = 50, maxY = H - player.height - 20;
+        const minY = 55, maxY = H - player.height - 25;
         
         // Partículas y efectos
         let particles = [];
@@ -294,18 +347,18 @@
         
         // Estrellas de fondo
         let stars = [];
-        for(let i=0; i<240; i++){
+        for(let i=0; i<260; i++){
             stars.push({
                 x: Math.random() * W,
                 y: Math.random() * H,
-                radius: Math.random() * 2.5,
+                radius: Math.random() * 2.8,
                 alpha: Math.random() * 0.7 + 0.2,
-                speedY: Math.random() * 1.2 + 0.2
+                speedY: Math.random() * 1.3 + 0.2
             });
         }
         
         // ----- FUNCIONES AUXILIARES -----
-        function addParticles(x, y, color, count=7, sizeRange=5){
+        function addParticles(x, y, color, count=8, sizeRange=6){
             for(let i=0;i<count;i++){
                 let angle = Math.random() * Math.PI * 2;
                 let spd = Math.random() * 4 + 1;
@@ -319,10 +372,10 @@
         }
         
         function bigExplosion(x, y, isEnemy=true){
-            addParticles(x, y, isEnemy ? '#ff3366' : '#ffaa44', 24, 7);
-            for(let i=0;i<16;i++){
+            addParticles(x, y, isEnemy ? '#ff3366' : '#ffaa44', 26, 8);
+            for(let i=0;i<18;i++){
                 particles.push({
-                    x: x + (Math.random()-0.5)*32, y: y + (Math.random()-0.5)*32,
+                    x: x + (Math.random()-0.5)*36, y: y + (Math.random()-0.5)*36,
                     vx: (Math.random()-0.5)*7, vy: (Math.random()-0.5)*6 - 2,
                     life: 1.0, maxLife: 1.0, size: Math.random() * 7 + 3,
                     color: `hsl(${Math.random() * 80 + 270}, 100%, 65%)`
@@ -330,54 +383,37 @@
             }
         }
         
-        // Disparos: IZQUIERDA (A), ARRIBA (B), DERECHA (C)
-        function shootDirection(direction){
+        // DISPARO TÁCTIL: Lanza proyectiles hacia IZQUIERDA, DERECHA y ARRIBA simultáneamente
+        function tacticalShoot(){
             if(gameOver) return false;
-            let cooldown = 0;
-            if(direction === 'left'){
-                if(player.cooldownLeft > 0) return false;
-                player.cooldownLeft = 16;
-                player.animLeft = true;
-                player.animTimer = 9;
-                // Proyectil hacia izquierda
-                let projW = 28, projH = 14;
-                let startX = player.x - 22;
-                let startY = player.y + player.height/2 - projH/2;
-                projectiles.push({ x: startX, y: startY, w: projW, h: projH, dir: 'left', speed: 12 });
-                // Proyectil gemelo
-                projectiles.push({ x: startX - 10, y: startY + 6, w: projW-8, h: projH-4, dir: 'left', speed: 13 });
-                addParticles(player.x-8, player.y+player.height/2, '#88aaff', 8, 4);
-                return true;
-            }
-            else if(direction === 'up'){
-                if(player.cooldownUp > 0) return false;
-                player.cooldownUp = 16;
-                player.animUp = true;
-                player.animTimer = 9;
-                // Proyectil hacia arriba (trayectoria vertical)
-                let projW = 12, projH = 28;
-                let startX = player.x + player.width/2 - projW/2;
-                let startY = player.y - 18;
-                projectiles.push({ x: startX, y: startY, w: projW, h: projH, dir: 'up', speed: 11 });
-                // segundo rayo gemelo
-                projectiles.push({ x: startX + 12, y: startY - 4, w: projW-4, h: projH-6, dir: 'up', speed: 12 });
-                addParticles(player.x+player.width/2, player.y-5, '#aaffaa', 10, 4);
-                return true;
-            }
-            else if(direction === 'right'){
-                if(player.cooldownRight > 0) return false;
-                player.cooldownRight = 16;
-                player.animRight = true;
-                player.animTimer = 9;
-                let projW = 28, projH = 14;
-                let startX = player.x + player.width + 4;
-                let startY = player.y + player.height/2 - projH/2;
-                projectiles.push({ x: startX, y: startY, w: projW, h: projH, dir: 'right', speed: 12 });
-                projectiles.push({ x: startX + 12, y: startY + 6, w: projW-8, h: projH-4, dir: 'right', speed: 13 });
-                addParticles(player.x+player.width+8, player.y+player.height/2, '#ff77aa', 8, 4);
-                return true;
-            }
-            return false;
+            if(player.attackCooldown > 0) return false;
+            player.attackCooldown = 22;  // cooldown equilibrado
+            player.attackAnim = true;
+            player.animTimer = 10;
+            
+            // 1. Disparo izquierda
+            let projW = 28, projH = 14;
+            let leftX = player.x - 22;
+            let leftY = player.y + player.height/2 - projH/2;
+            projectiles.push({ x: leftX, y: leftY, w: projW, h: projH, dir: 'left', speed: 13 });
+            projectiles.push({ x: leftX - 10, y: leftY + 6, w: projW-8, h: projH-4, dir: 'left', speed: 14 });
+            
+            // 2. Disparo derecha
+            let rightX = player.x + player.width + 4;
+            let rightY = player.y + player.height/2 - projH/2;
+            projectiles.push({ x: rightX, y: rightY, w: projW, h: projH, dir: 'right', speed: 13 });
+            projectiles.push({ x: rightX + 12, y: rightY + 6, w: projW-8, h: projH-4, dir: 'right', speed: 14 });
+            
+            // 3. Disparo arriba (vertical)
+            let upW = 14, upH = 32;
+            let upX = player.x + player.width/2 - upW/2;
+            let upY = player.y - 20;
+            projectiles.push({ x: upX, y: upY, w: upW, h: upH, dir: 'up', speed: 12 });
+            projectiles.push({ x: upX + 10, y: upY - 6, w: upW-4, h: upH-6, dir: 'up', speed: 13 });
+            
+            // efecto visual alrededor del jugador
+            addParticles(player.x+player.width/2, player.y+player.height/2, '#ffcc88', 20, 5);
+            return true;
         }
         
         // Reiniciar juego
@@ -388,14 +424,14 @@
             player.x = W/2 - 45;
             player.y = H - 110;
             player.invincibleTimer = 0;
-            player.cooldownLeft = 0; player.cooldownUp = 0; player.cooldownRight = 0;
-            player.animLeft = false; player.animUp = false; player.animRight = false;
+            player.attackCooldown = 0;
+            player.attackAnim = false;
             player.animTimer = 0;
             enemies = [];
             projectiles = [];
             particles = [];
             currentSpawn = BASE_SPAWN;
-            enemySpawnTimer = 8;
+            enemySpawnTimer = 5;
             updateUI();
         }
         
@@ -404,7 +440,7 @@
             let wE = 54, hE = 54;
             let xPos = Math.random() * (W - wE - 40) + 20;
             let yPos = -hE - Math.random() * 50;
-            let speedY = 1.6 + Math.random() * 2.3;
+            let speedY = 1.5 + Math.random() * 2.4;
             let speedX = (Math.random() - 0.5) * 1.2;
             let health = 2;
             let angle = 0;
@@ -429,9 +465,9 @@
             if(gameOver) return;
             if(player.invincibleTimer > 0) return;
             player.health = Math.max(0, player.health - amount);
-            player.invincibleTimer = 26;
+            player.invincibleTimer = 28;
             updateUI();
-            addParticles(player.x+player.width/2, player.y+player.height/2, '#ff8844', 18, 6);
+            addParticles(player.x+player.width/2, player.y+player.height/2, '#ff8844', 20, 7);
             if(player.health <= 0){
                 gameOver = true;
                 bigExplosion(player.x+player.width/2, player.y+player.height/2, false);
@@ -472,7 +508,7 @@
                 let e = enemies[i];
                 if(player.x < e.x+e.w && player.x+player.width > e.x && player.y < e.y+e.h && player.y+player.height > e.y){
                     damagePlayer(14);
-                    e.y -= 15;
+                    e.y -= 18;
                     e.speedY *= 0.85;
                     if(player.invincibleTimer <= 0) break;
                 }
@@ -483,7 +519,7 @@
         function updateGame(){
             if(gameOver) return;
             
-            // Movimiento 4 direcciones
+            // Movimiento 4 direcciones táctil
             let newX = player.x, newY = player.y;
             if(moveLeft) newX -= SPEED;
             if(moveRight) newX += SPEED;
@@ -492,24 +528,18 @@
             player.x = Math.min(maxX, Math.max(minX, newX));
             player.y = Math.min(maxY, Math.max(minY, newY));
             
-            // Cooldowns y animaciones
-            if(player.cooldownLeft > 0) player.cooldownLeft--;
-            if(player.cooldownUp > 0) player.cooldownUp--;
-            if(player.cooldownRight > 0) player.cooldownRight--;
+            // Cooldown y animación
+            if(player.attackCooldown > 0) player.attackCooldown--;
             if(player.animTimer > 0){
                 player.animTimer--;
-                if(player.animTimer <= 0){
-                    player.animLeft = false;
-                    player.animUp = false;
-                    player.animRight = false;
-                }
+                if(player.animTimer <= 0) player.attackAnim = false;
             }
             if(player.invincibleTimer > 0) player.invincibleTimer--;
             
             // Spawn de enemigos
             if(enemySpawnTimer <= 0){
                 if(enemies.length < 14) spawnEnemy();
-                currentSpawn = Math.max(28, BASE_SPAWN - Math.floor(player.score / 140));
+                currentSpawn = Math.max(27, BASE_SPAWN - Math.floor(player.score / 140));
                 enemySpawnTimer = currentSpawn;
             } else enemySpawnTimer--;
             
@@ -527,13 +557,13 @@
                 }
             }
             
-            // Proyectiles según dirección
+            // Proyectiles
             for(let i=0;i<projectiles.length;i++){
                 let p = projectiles[i];
                 if(p.dir === 'left') p.x -= p.speed;
                 else if(p.dir === 'right') p.x += p.speed;
                 else if(p.dir === 'up') p.y -= p.speed;
-                if(p.x + p.w < -100 || p.x > W+150 || p.y + p.h < -100 || p.y > H+150){
+                if(p.x + p.w < -120 || p.x > W+150 || p.y + p.h < -120 || p.y > H+150){
                     projectiles.splice(i,1);
                     i--;
                 }
@@ -547,7 +577,7 @@
                 particles[i].x += particles[i].vx;
                 particles[i].y += particles[i].vy;
                 particles[i].life -= 0.025;
-                if(particles[i].life <= 0 || particles[i].y > H+80 || particles[i].y < -60){
+                if(particles[i].life <= 0 || particles[i].y > H+100 || particles[i].y < -80){
                     particles.splice(i,1);
                     i--;
                 }
@@ -563,7 +593,7 @@
             updateUI();
         }
         
-        // -------------------- DIBUJADO ÉPICO --------------------
+        // -------------------- DIBUJADO FUTURISTA DONQUINKON --------------------
         function draw(){
             ctx.clearRect(0,0,W,H);
             let grad = ctx.createLinearGradient(0,0,0,H);
@@ -577,7 +607,7 @@
                 ctx.fillStyle = `rgba(255, 240, 200, ${s.alpha*0.9})`;
                 ctx.fill();
             }
-            // rejilla
+            // rejilla futurista
             ctx.strokeStyle = "#0ff22a30";
             ctx.lineWidth = 0.6;
             for(let i=0;i<W+50;i+=55){
@@ -591,7 +621,7 @@
                 ctx.stroke();
             }
             
-            // ENEMIGOS: molinos
+            // ENEMIGOS: molinos voladores
             for(let e of enemies){
                 ctx.save();
                 ctx.translate(e.x + e.w/2, e.y + e.h/2);
@@ -620,7 +650,7 @@
                 ctx.fillRect(e.x, e.y-12, e.w * healthPercentEnemy, 6);
             }
             
-            // JUGADOR DONQUINKON
+            // JUGADOR DONQUINKON con hoverboard
             ctx.shadowBlur = 8;
             ctx.shadowColor = "#0cf";
             ctx.fillStyle = "#2eff9e";
@@ -648,37 +678,19 @@
             ctx.fillRect(player.x-8, player.y+18, 12, 40);
             ctx.fillRect(player.x+player.width-4, player.y+18, 12, 40);
             
-            // animaciones de disparo A, B, C
-            if(player.animLeft){
-                ctx.beginPath();
-                ctx.moveTo(player.x-12, player.y+player.height/2);
-                ctx.lineTo(player.x-55, player.y+player.height/2-12);
-                ctx.lineTo(player.x-55, player.y+player.height/2+12);
-                ctx.fillStyle = "#ff44ffff";
-                ctx.fill();
-                ctx.fillStyle = "white";
-                ctx.font = "bold 14px monospace";
-                ctx.fillText("⚡ A - GOLPE IZQ", player.x-95, player.y-12);
-            }
-            if(player.animUp){
-                ctx.beginPath();
-                ctx.moveTo(player.x+player.width/2, player.y-8);
-                ctx.lineTo(player.x+player.width/2-12, player.y-48);
-                ctx.lineTo(player.x+player.width/2+12, player.y-48);
-                ctx.fillStyle = "#aaff66ff";
-                ctx.fill();
-                ctx.fillStyle = "#ccff88";
-                ctx.fillText("✨ B - ATAQUE CELESTIAL", player.x-30, player.y-45);
-            }
-            if(player.animRight){
-                ctx.beginPath();
-                ctx.moveTo(player.x+player.width+12, player.y+player.height/2);
-                ctx.lineTo(player.x+player.width+55, player.y+player.height/2-12);
-                ctx.lineTo(player.x+player.width+55, player.y+player.height/2+12);
-                ctx.fillStyle = "#ff66aaff";
-                ctx.fill();
-                ctx.fillStyle = "white";
-                ctx.fillText("🔥 C - ESTOCADA DER", player.x+player.width-20, player.y-12);
+            // Animación de ataque triple
+            if(player.attackAnim){
+                ctx.fillStyle = "#ffffffaa";
+                ctx.font = "bold 22px 'Orbitron'";
+                ctx.shadowBlur = 12;
+                ctx.fillText("⚡¡ATAQUE TRIPLE DE ROCINANTE!⚡", player.x-70, player.y-45);
+                // destellos
+                for(let i=0;i<3;i++){
+                    ctx.fillStyle = `rgba(255, 100, 200, 0.8)`;
+                    ctx.beginPath();
+                    ctx.arc(player.x+player.width/2 + (Math.sin(Date.now()*0.02+i)*15), player.y+player.height/2-10, 12, 0, Math.PI*2);
+                    ctx.fill();
+                }
             }
             
             // Proyectiles
@@ -692,6 +704,7 @@
                 ctx.fillRect(p.x+3, p.y+3, p.w-6, p.h-6);
             }
             
+            // Partículas
             for(let p of particles){
                 ctx.globalAlpha = Math.min(1, p.life * 1.3);
                 ctx.fillStyle = p.color;
@@ -699,14 +712,16 @@
                 ctx.globalAlpha = 1;
             }
             
-            // indicadores de cooldown
-            if(player.cooldownLeft > 0) ctx.fillText(`↺ A:${Math.ceil(player.cooldownLeft/3)}`, player.x-45, player.y-25);
-            if(player.cooldownUp > 0) ctx.fillText(`↺ B:${Math.ceil(player.cooldownUp/3)}`, player.x+25, player.y-50);
-            if(player.cooldownRight > 0) ctx.fillText(`↺ C:${Math.ceil(player.cooldownRight/3)}`, player.x+player.width+10, player.y-25);
+            // Indicador de cooldown del disparo táctil
+            if(player.attackCooldown > 0){
+                ctx.fillStyle = "#ffaa44";
+                ctx.font = "bold 16px monospace";
+                ctx.fillText(`⚔️ RECARGA: ${Math.ceil(player.attackCooldown/3)}`, player.x+15, player.y-28);
+            }
             if(player.invincibleTimer > 0){
                 ctx.fillStyle = "#ffff66";
                 ctx.font = "bold 14px monospace";
-                ctx.fillText(`✨ ROCINANTE PROTEGE ✨`, player.x-20, player.y-60);
+                ctx.fillText(`✨ ROCINANTE PROTEGE ✨`, player.x-25, player.y-60);
             }
             
             if(gameOver){
@@ -715,58 +730,68 @@
                 ctx.fillText("⚔️ GAME OVER ⚔️", W/2-190, H/2-60);
                 ctx.font = "18px monospace";
                 ctx.fillStyle = "#0ff";
-                ctx.fillText("Presiona [NUEVA CRUSADA] - DonQuinkon renace", W/2-240, H/2+40);
+                ctx.fillText("Toca [NUEVA CRUSADA] - DonQuinkon renace", W/2-240, H/2+40);
             } else if(player.score >= 220 && enemies.length === 0){
                 ctx.font = "24px 'Orbitron'";
                 ctx.fillStyle = "gold";
-                ctx.fillText("✨ DONQUINKON, EL HEROE DE LAS TRES FLECHAS ✨", W/2-290, 70);
+                ctx.fillText("✨ ¡DONQUINKON, EL HEROE TÁCTIL! ✨", W/2-270, 70);
             }
             ctx.shadowBlur = 0;
         }
         
-        // ---------- CONTROLES: TECLADO (flechas, A B C) y botones táctiles ----------
-        function initControls(){
-            window.addEventListener('keydown', (e) => {
-                const key = e.key;
-                if(key === 'ArrowUp' || key === 'Up') { moveUp = true; e.preventDefault(); }
-                else if(key === 'ArrowDown' || key === 'Down') { moveDown = true; e.preventDefault(); }
-                else if(key === 'ArrowLeft' || key === 'Left') { moveLeft = true; e.preventDefault(); }
-                else if(key === 'ArrowRight' || key === 'Right') { moveRight = true; e.preventDefault(); }
-                else if(key === 'a' || key === 'A') { shootDirection('left'); e.preventDefault(); }
-                else if(key === 'b' || key === 'B') { shootDirection('up'); e.preventDefault(); }
-                else if(key === 'c' || key === 'C') { shootDirection('right'); e.preventDefault(); }
-                else if(key === 'r' || key === 'R') { resetGame(); e.preventDefault(); }
-            });
-            window.addEventListener('keyup', (e) => {
-                if(e.key === 'ArrowUp' || e.key === 'Up') moveUp = false;
-                if(e.key === 'ArrowDown' || e.key === 'Down') moveDown = false;
-                if(e.key === 'ArrowLeft' || e.key === 'Left') moveLeft = false;
-                if(e.key === 'ArrowRight' || e.key === 'Right') moveRight = false;
-            });
-            // Botones UI
-            document.getElementById('btnUp').addEventListener('mousedown', () => moveUp = true);
-            document.getElementById('btnUp').addEventListener('mouseup', () => moveUp = false);
-            document.getElementById('btnUp').addEventListener('mouseleave', () => moveUp = false);
-            document.getElementById('btnDown').addEventListener('mousedown', () => moveDown = true);
-            document.getElementById('btnDown').addEventListener('mouseup', () => moveDown = false);
-            document.getElementById('btnDown').addEventListener('mouseleave', () => moveDown = false);
-            document.getElementById('btnLeft').addEventListener('mousedown', () => moveLeft = true);
-            document.getElementById('btnLeft').addEventListener('mouseup', () => moveLeft = false);
-            document.getElementById('btnLeft').addEventListener('mouseleave', () => moveLeft = false);
-            document.getElementById('btnRight').addEventListener('mousedown', () => moveRight = true);
-            document.getElementById('btnRight').addEventListener('mouseup', () => moveRight = false);
-            document.getElementById('btnRight').addEventListener('mouseleave', () => moveRight = false);
+        // ---------- CONTROLES TÁCTILES: solo botones en pantalla y un solo disparo ----------
+        function initTouchControls(){
+            // Botones del D-pad
+            const upBtn = document.getElementById('btnUp');
+            const downBtn = document.getElementById('btnDown');
+            const leftBtn = document.getElementById('btnLeft');
+            const rightBtn = document.getElementById('btnRight');
+            const fire = document.getElementById('fireBtn');
+            const reset = document.getElementById('resetBtn');
             
-            document.getElementById('shotA').addEventListener('click', () => shootDirection('left'));
-            document.getElementById('shotB').addEventListener('click', () => shootDirection('up'));
-            document.getElementById('shotC').addEventListener('click', () => shootDirection('right'));
-            document.getElementById('resetBtn').addEventListener('click', () => resetGame());
+            const activate = (dir, state) => {
+                if(dir === 'up') moveUp = state;
+                if(dir === 'down') moveDown = state;
+                if(dir === 'left') moveLeft = state;
+                if(dir === 'right') moveRight = state;
+            };
             
-            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); });
+            upBtn.addEventListener('mousedown', () => activate('up', true));
+            upBtn.addEventListener('mouseup', () => activate('up', false));
+            upBtn.addEventListener('mouseleave', () => activate('up', false));
+            upBtn.addEventListener('touchstart', (e) => { e.preventDefault(); activate('up', true); });
+            upBtn.addEventListener('touchend', (e) => { e.preventDefault(); activate('up', false); });
+            
+            downBtn.addEventListener('mousedown', () => activate('down', true));
+            downBtn.addEventListener('mouseup', () => activate('down', false));
+            downBtn.addEventListener('mouseleave', () => activate('down', false));
+            downBtn.addEventListener('touchstart', (e) => { e.preventDefault(); activate('down', true); });
+            downBtn.addEventListener('touchend', (e) => { e.preventDefault(); activate('down', false); });
+            
+            leftBtn.addEventListener('mousedown', () => activate('left', true));
+            leftBtn.addEventListener('mouseup', () => activate('left', false));
+            leftBtn.addEventListener('mouseleave', () => activate('left', false));
+            leftBtn.addEventListener('touchstart', (e) => { e.preventDefault(); activate('left', true); });
+            leftBtn.addEventListener('touchend', (e) => { e.preventDefault(); activate('left', false); });
+            
+            rightBtn.addEventListener('mousedown', () => activate('right', true));
+            rightBtn.addEventListener('mouseup', () => activate('right', false));
+            rightBtn.addEventListener('mouseleave', () => activate('right', false));
+            rightBtn.addEventListener('touchstart', (e) => { e.preventDefault(); activate('right', true); });
+            rightBtn.addEventListener('touchend', (e) => { e.preventDefault(); activate('right', false); });
+            
+            fire.addEventListener('click', (e) => { e.preventDefault(); tacticalShoot(); });
+            fire.addEventListener('touchstart', (e) => { e.preventDefault(); tacticalShoot(); });
+            reset.addEventListener('click', () => resetGame());
+            reset.addEventListener('touchstart', (e) => { e.preventDefault(); resetGame(); });
+            
+            // evitar scroll en canvas
+            canvas.addEventListener('touchstart', (e) => e.preventDefault());
+            canvas.addEventListener('touchmove', (e) => e.preventDefault());
         }
         
         resetGame();
-        initControls();
+        initTouchControls();
         function gameLoop(){
             updateGame();
             draw();
