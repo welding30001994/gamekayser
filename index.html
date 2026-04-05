@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
-    <title>DonQuinkon: Edición FullScreen · Héroe Táctil</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Heydin Kayser Game · DonQuinkon 3000</title>
     <style>
         * {
             margin: 0;
@@ -14,7 +14,7 @@
         }
 
         body {
-            background: #000000;
+            background: #0a0c1a;
             font-family: 'Orbitron', 'Courier New', monospace;
             overflow: hidden;
             position: fixed;
@@ -23,8 +23,8 @@
             touch-action: none;
         }
 
-        /* Contenedor principal que ocupa toda la pantalla */
-        .game-fullscreen {
+        /* Contenedor principal FULLSCREEN con grid flexible */
+        .game-heydin {
             position: fixed;
             top: 0;
             left: 0;
@@ -36,13 +36,13 @@
             overflow: hidden;
         }
 
-        /* Canvas ocupa la mayor parte del espacio con aspecto fluido */
+        /* Área del canvas: ocupa espacio flexible manteniendo proporción */
         .canvas-area {
-            flex: 4;
+            flex: 5;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 8px 8px 0 8px;
+            padding: 12px 12px 4px 12px;
             background: #00000033;
         }
 
@@ -51,7 +51,7 @@
             height: 100%;
             object-fit: contain;
             border-radius: 28px;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5), 0 0 0 3px cyan, 0 0 0 6px #0ff3;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 0 3px cyan, 0 0 0 6px #0ff3;
             background: #03050f;
             display: block;
             touch-action: none;
@@ -62,9 +62,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 20px;
-            margin: 6px 12px 0 12px;
-            background: rgba(0, 10, 25, 0.75);
+            padding: 6px 20px;
+            margin: 4px 12px 0 12px;
+            background: rgba(0, 10, 25, 0.8);
             backdrop-filter: blur(20px);
             border-radius: 60px;
             border: 1px solid rgba(0, 255, 255, 0.7);
@@ -93,7 +93,7 @@
         }
 
         .health-bar-bg {
-            width: 110px;
+            width: 120px;
             height: 12px;
             background: #330000cc;
             border-radius: 20px;
@@ -109,29 +109,30 @@
             transition: width 0.1s ease;
         }
 
-        /* Controles táctiles GRANDES y elegantes, ocupan espacio inferior */
+        /* Controles táctiles GRANDES y responsivos para móvil/PC */
         .touch-controls {
             flex: 1.2;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
+            gap: clamp(10px, 4vw, 30px);
             padding: 12px 16px;
             background: linear-gradient(0deg, #010018dd, #03061add);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
             border-top: 1px solid cyan;
             box-shadow: 0 -5px 20px rgba(0,255,255,0.2);
             margin-top: 6px;
+            flex-wrap: wrap;
         }
 
-        /* D-Pad enorme y táctil */
+        /* D-Pad táctil */
         .dpad {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 12px 18px;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.55);
+            padding: 10px 18px;
             border-radius: 80px;
             border: 1px solid #0ff;
             box-shadow: 0 0 15px cyan;
@@ -139,7 +140,7 @@
 
         .dpad-row {
             display: flex;
-            gap: 22px;
+            gap: clamp(12px, 3vw, 25px);
             justify-content: center;
         }
 
@@ -149,12 +150,12 @@
             color: #0ff;
             font-family: 'Orbitron', monospace;
             font-weight: bold;
-            font-size: 2.8rem;
-            width: 85px;
-            height: 85px;
+            font-size: clamp(1.6rem, 7vw, 3rem);
+            width: clamp(60px, 12vw, 95px);
+            height: clamp(60px, 12vw, 95px);
             border-radius: 70px;
             cursor: pointer;
-            transition: 0.04s linear;
+            transition: 0.05s linear;
             backdrop-filter: blur(8px);
             box-shadow: 0 0 18px cyan;
             display: flex;
@@ -170,22 +171,21 @@
             box-shadow: 0 0 30px cyan;
         }
 
-        /* Botón de disparo enorme y brillante */
+        /* Botón de disparo principal */
         .fire-btn {
             background: radial-gradient(circle at 35% 25%, #ff3366, #990033);
             border: 3px solid #ffdd88;
             color: #ffffbb;
-            font-size: 2.2rem;
             font-weight: bold;
-            width: 140px;
-            height: 140px;
+            width: clamp(100px, 18vw, 160px);
+            height: clamp(100px, 18vw, 160px);
             border-radius: 100px;
             box-shadow: 0 0 35px rgba(255, 51, 102, 0.9);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
             transition: 0.05s linear;
             font-family: 'Orbitron', monospace;
@@ -194,12 +194,12 @@
         }
 
         .fire-btn span:first-child {
-            font-size: 3.2rem;
+            font-size: clamp(2rem, 8vw, 3.5rem);
             filter: drop-shadow(0 0 6px white);
         }
         .fire-btn span:last-child {
-            font-size: 1rem;
-            letter-spacing: 3px;
+            font-size: clamp(0.7rem, 3vw, 1rem);
+            letter-spacing: 2px;
             font-weight: bold;
         }
 
@@ -213,8 +213,8 @@
             background: #222c44;
             border: 2px solid #ffaa33;
             color: #ffcc77;
-            font-size: 1.2rem;
-            padding: 15px 24px;
+            font-size: clamp(0.8rem, 3vw, 1.2rem);
+            padding: clamp(8px, 2vw, 16px) clamp(16px, 4vw, 28px);
             border-radius: 60px;
             font-weight: bold;
             backdrop-filter: blur(8px);
@@ -229,70 +229,40 @@
             color: black;
         }
 
-        /* Responsive: tamaños adaptados a diferentes pantallas táctiles */
-        @media (max-width: 850px) {
-            .dpad-btn {
-                width: 70px;
-                height: 70px;
-                font-size: 2.2rem;
-            }
-            .fire-btn {
-                width: 115px;
-                height: 115px;
-            }
-            .fire-btn span:first-child { font-size: 2.5rem; }
-            .reset-btn { padding: 12px 18px; font-size: 1rem; }
-            .dpad-row { gap: 16px; }
-        }
-
-        @media (max-width: 650px) {
-            .dpad-btn {
-                width: 60px;
-                height: 60px;
-                font-size: 2rem;
-            }
-            .fire-btn {
-                width: 95px;
-                height: 95px;
-            }
-            .fire-btn span:first-child { font-size: 2rem; }
-            .fire-btn span:last-child { font-size: 0.7rem; }
-            .reset-btn { padding: 8px 14px; font-size: 0.8rem; }
-            .score-box, .health-box { font-size: 0.9rem; }
-            .health-bar-bg { width: 85px; }
-        }
-
-        @media (max-width: 500px) {
-            .dpad-btn {
-                width: 52px;
-                height: 52px;
-                font-size: 1.6rem;
-            }
-            .fire-btn {
-                width: 80px;
-                height: 80px;
-            }
-            .fire-btn span:first-child { font-size: 1.7rem; }
-            .touch-controls { gap: 8px; padding: 10px; }
-            .dpad { padding: 6px 12px; }
-        }
-
+        /* Leyenda sutil */
         .legend-tip {
             position: absolute;
-            bottom: 8px;
-            right: 12px;
+            bottom: 6px;
+            right: 10px;
             font-size: 0.55rem;
-            color: #88aaffaa;
-            background: #00000099;
+            color: #88aaffcc;
+            background: #000000aa;
             padding: 3px 8px;
             border-radius: 20px;
             pointer-events: none;
             z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Ajustes para pantallas muy pequeñas */
+        @media (max-width: 550px) {
+            .info-panel { padding: 4px 12px; margin: 2px 8px; }
+            .score-box, .health-box { font-size: 0.9rem; gap: 4px; }
+            .health-bar-bg { width: 80px; }
+            .dpad { padding: 6px 12px; gap: 5px; }
+            .touch-controls { gap: 8px; padding: 8px; }
+        }
+
+        @media (max-width: 450px) {
+            .dpad-btn { width: 50px; height: 50px; font-size: 1.3rem; }
+            .fire-btn { width: 75px; height: 75px; }
+            .fire-btn span:first-child { font-size: 1.6rem; }
+            .reset-btn { padding: 6px 12px; font-size: 0.7rem; }
         }
     </style>
 </head>
 <body>
-<div class="game-fullscreen">
+<div class="game-heydin">
     <div class="canvas-area">
         <canvas id="gameCanvas" width="1100" height="600"></canvas>
     </div>
@@ -321,20 +291,20 @@
         <button class="reset-btn" id="resetBtn">🔄 NUEVA CRUSADA</button>
     </div>
     <div class="legend-tip">
-        ★ Flechas táctiles mueven a DonQuinkon | Botón rojo = ATAQUE TRIPLE (izq, der, arriba)
+        ★ HEYDIN KAYSER GAME | Flechas táctiles mover | Botón rojo = ATAQUE TRIPLE (← → ↑)
     </div>
 </div>
 
 <script>
     (function(){
-        // Canvas full responsivo manteniendo aspecto 1100x600 interno
+        // ---------- HEYDIN KAYSER GAME - DONQUINKON FUTURISTA ----------
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
         const W = 1100, H = 600;
         canvas.width = W;
         canvas.height = H;
         
-        // ---------- JUGADOR CABALLERO CÓSMICO ----------
+        // ---------- JUGADOR ----------
         let player = {
             x: W/2 - 45,
             y: H - 110,
@@ -349,10 +319,7 @@
             score: 0
         };
         
-        // Proyectiles: triple disparo (izquierda, derecha, arriba)
         let projectiles = [];
-        
-        // Enemigos: molinos voladores futuristas
         let enemies = [];
         let enemySpawnTimer = 0;
         const BASE_SPAWN = 34;
@@ -364,11 +331,10 @@
         const minX = 15, maxX = W - player.width - 15;
         const minY = 55, maxY = H - player.height - 25;
         
-        // Partículas y efectos
         let particles = [];
         let gameOver = false;
         
-        // Estrellas de fondo + líneas dinámicas
+        // Estrellas de fondo
         let stars = [];
         for(let i=0; i<300; i++){
             stars.push({
@@ -380,7 +346,7 @@
             });
         }
         
-        // ----- FUNCIONES AUXILIARES -----
+        // ----- AUXILIARES -----
         function addParticles(x, y, color, count=8, sizeRange=6){
             for(let i=0;i<count;i++){
                 let angle = Math.random() * Math.PI * 2;
@@ -406,7 +372,7 @@
             }
         }
         
-        // ATAQUE TRIPLE TÁCTIL (izquierda, derecha, arriba)
+        // ATAQUE TRIPLE (izquierda, derecha, arriba)
         function tacticalShoot(){
             if(gameOver) return false;
             if(player.attackCooldown > 0) return false;
@@ -414,27 +380,23 @@
             player.attackAnim = true;
             player.animTimer = 12;
             
-            // Disparo izquierda (doble rayo)
             let projW = 28, projH = 14;
             let leftX = player.x - 22;
             let leftY = player.y + player.height/2 - projH/2;
             projectiles.push({ x: leftX, y: leftY, w: projW, h: projH, dir: 'left', speed: 13 });
             projectiles.push({ x: leftX - 10, y: leftY + 6, w: projW-8, h: projH-4, dir: 'left', speed: 14 });
             
-            // Disparo derecha (doble rayo)
             let rightX = player.x + player.width + 4;
             let rightY = player.y + player.height/2 - projH/2;
             projectiles.push({ x: rightX, y: rightY, w: projW, h: projH, dir: 'right', speed: 13 });
             projectiles.push({ x: rightX + 12, y: rightY + 6, w: projW-8, h: projH-4, dir: 'right', speed: 14 });
             
-            // Disparo arriba (doble rayo vertical)
             let upW = 16, upH = 34;
             let upX = player.x + player.width/2 - upW/2;
             let upY = player.y - 22;
             projectiles.push({ x: upX, y: upY, w: upW, h: upH, dir: 'up', speed: 12 });
             projectiles.push({ x: upX + 12, y: upY - 6, w: upW-6, h: upH-8, dir: 'up', speed: 13 });
             
-            // efecto especial
             addParticles(player.x+player.width/2, player.y+player.height/2, '#ffcc88', 24, 6);
             return true;
         }
@@ -604,7 +566,7 @@
             updateUI();
         }
         
-        // -------------------- DIBUJO FUTURISTA DE ALTA CALIDAD --------------------
+        // -------------------- DIBUJO FUTURISTA DONQUINKON --------------------
         function draw(){
             ctx.clearRect(0,0,W,H);
             let grad = ctx.createLinearGradient(0,0,0,H);
@@ -631,7 +593,7 @@
                 ctx.stroke();
             }
             
-            // ENEMIGOS: molinos voladores con aspas giratorias
+            // ENEMIGOS molinos futuristas
             for(let e of enemies){
                 ctx.save();
                 ctx.translate(e.x + e.w/2, e.y + e.h/2);
@@ -660,7 +622,7 @@
                 ctx.fillRect(e.x, e.y-12, e.w * healthPercentEnemy, 6);
             }
             
-            // JUGADOR DONQUINKON con hoverboard brillante
+            // JUGADOR DonQuinkon / Heydin Kayser
             ctx.shadowBlur = 10;
             ctx.shadowColor = "#0cf";
             ctx.fillStyle = "#2eff9e";
@@ -688,7 +650,6 @@
             ctx.fillRect(player.x-8, player.y+18, 12, 42);
             ctx.fillRect(player.x+player.width-4, player.y+18, 12, 42);
             
-            // Animación de ataque triple épica
             if(player.attackAnim){
                 ctx.fillStyle = "#ffffffdd";
                 ctx.font = "bold 22px 'Orbitron'";
@@ -702,7 +663,6 @@
                 }
             }
             
-            // Proyectiles
             for(let p of projectiles){
                 ctx.shadowBlur = 10;
                 if(p.dir === 'left') ctx.fillStyle = "#88aaff";
@@ -737,17 +697,17 @@
                 ctx.fillText("⚔️ GAME OVER ⚔️", W/2-190, H/2-60);
                 ctx.font = "18px monospace";
                 ctx.fillStyle = "#0ff";
-                ctx.fillText("Toca [NUEVA CRUSADA] - DonQuinkon renace", W/2-240, H/2+40);
+                ctx.fillText("Toca [NUEVA CRUSADA] - Heydin Kayser renace", W/2-260, H/2+40);
             } else if(player.score >= 240 && enemies.length === 0){
                 ctx.font = "26px 'Orbitron'";
                 ctx.fillStyle = "gold";
-                ctx.fillText("✨ ¡DONQUINKON, HÉROE TOTAL! ✨", W/2-280, 70);
+                ctx.fillText("✨ ¡HEYDIN KAYSER, LEYENDARIO! ✨", W/2-280, 70);
             }
             ctx.shadowBlur = 0;
         }
         
-        // ---------- CONTROLES TÁCTILES FULLSCREEN ----------
-        function initTouchControls(){
+        // ---------- CONTROLES TÁCTILES Y MOUSE ----------
+        function initControls(){
             const up = document.getElementById('btnUp');
             const down = document.getElementById('btnDown');
             const left = document.getElementById('btnLeft');
@@ -762,17 +722,17 @@
                 if(dir === 'right') moveRight = state;
             };
             
-            const addBtnEvents = (btn, dir) => {
+            const attach = (btn, dir) => {
                 btn.addEventListener('mousedown', (e) => { e.preventDefault(); setMove(dir, true); });
                 btn.addEventListener('mouseup', () => setMove(dir, false));
                 btn.addEventListener('mouseleave', () => setMove(dir, false));
                 btn.addEventListener('touchstart', (e) => { e.preventDefault(); setMove(dir, true); });
                 btn.addEventListener('touchend', (e) => { e.preventDefault(); setMove(dir, false); });
             };
-            addBtnEvents(up, 'up');
-            addBtnEvents(down, 'down');
-            addBtnEvents(left, 'left');
-            addBtnEvents(right, 'right');
+            attach(up, 'up');
+            attach(down, 'down');
+            attach(left, 'left');
+            attach(right, 'right');
             
             fire.addEventListener('click', (e) => { e.preventDefault(); tacticalShoot(); });
             fire.addEventListener('touchstart', (e) => { e.preventDefault(); tacticalShoot(); });
@@ -784,7 +744,7 @@
         }
         
         resetGame();
-        initTouchControls();
+        initControls();
         function gameLoop(){
             updateGame();
             draw();
